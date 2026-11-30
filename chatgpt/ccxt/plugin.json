@@ -99,6 +99,7 @@
         "commerce_description": "This plugin does not sell products, process payments or execute trades."
       },
       "publication": {
+        "countries": [],
         "release_notes": "Initial release: read-only public market data from major exchanges (prices, order books, candles, trades, funding rates and open interest), with interactive charts, order-book views, price boards and tables, and route quotes from the CCXT order router. No sign-in, no trading."
       }
     }
