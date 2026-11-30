@@ -1,6 +1,6 @@
 ---
 name: ccxt
-description: Use the hosted CCXT connector for live public crypto market data - prices, order books, candles, recent trades and market search on major exchanges - and to show charts, order books and price boards in the chat. Use when the user asks about a crypto price, a market or symbol on an exchange, an order book, a chart, or how prices compare across exchanges.
+description: Use the hosted CCXT connector for live public crypto market data - prices, order books, candles, recent trades and market search on major exchanges - to show charts, order books and price boards in the chat, and to fetch raw historical data (candles, trades) for backtests. Use when the user asks about a crypto price, a market or symbol on an exchange, an order book, a chart, how prices compare across exchanges, or for raw market data to backtest or analyse.
 ---
 
 # CCXT market data
@@ -27,6 +27,15 @@ The CCXT connector reads **public** market data from a curated set of major exch
 - When you need numbers to reason with, use `get_tickers`, `get_orderbook`, `get_ohlcv` or `get_trades`.
 - To compare exchanges, call the tool once per exchange.
 - `describe_exchange` lists an exchange's timeframes and capabilities.
+
+## Raw data for backtests
+
+The `get_*` tools return the data itself, not a summary, so the user can take it away and backtest or analyse it.
+
+- `get_ohlcv` rows are `[timestampMs, open, high, low, close, volume]`, up to 500 candles per call. `get_trades` returns up to 200 public trades per call.
+- For a longer history, page forward: pass `since`, then call again with `since` set just after the last timestamp returned, until `meta.hasMore` is false or you reach the end of the range. Read `meta.notice`: it says when the exchange did not return data from `since`.
+- Hand the rows over unchanged, as CSV or JSON, or in a file where the host can write one. Do not round, resample or fill gaps unless the user asks, and say which exchange, symbol, timeframe and time range the data covers.
+- Page a few calls, not hundreds: the server is shared and rate limited. For a large download (years of minute candles, full trade history) or for data this server has no tool for (funding rate history, open interest, liquidations and so on), write the user a short script with the CCXT library instead (`fetchOHLCV`, `fetchTrades`, `fetchFundingRateHistory`, ...), using the `ccxt-python`, `ccxt-typescript` or other `ccxt-*` coding skill. Those are public endpoints and need no API keys.
 
 ## Report data honestly
 

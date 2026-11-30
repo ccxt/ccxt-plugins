@@ -80,6 +80,14 @@ codex plugin add ccxt@ccxt
 
 The chart, order book and price board open as interactive views in Claude and ChatGPT, and update live while they're on screen. Other hosts get the same data as text.
 
+### Raw data for backtests
+
+The same data is available raw, not only as views. Ask for historical candles (OHLCV) or public trades and your assistant returns the rows themselves, as CSV or JSON, ready for a backtest or your own analysis. For bigger downloads and for data the hosted server has no tool for yet, such as funding rate history or open interest, the CCXT coding skills let it write you a script that pulls the data straight from the exchange. No API keys are needed for either.
+
+> *Give me the last 1000 hourly BTC/USDT candles from Binance as CSV.*
+>
+> *Write a script that downloads a year of BTC/USDT:USDT funding rates and 1h candles for a backtest.*
+
 ## Trade from your assistant
 
 > [!NOTE]
