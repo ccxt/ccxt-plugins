@@ -13,24 +13,26 @@ The CCXT connector reads **public** market data from a curated set of major exch
 - Symbols are unified CCXT symbols: `BTC/USDT` (spot), `BTC/USDT:USDT` (USDT-settled perpetual swap), `BTC/USD:BTC` (inverse). Some exchanges quote in USD rather than USDT.
 - If you are not sure of the exact symbol, call `search_markets` (filter by `base`, `quote`, `settle` or `type`, e.g. `type: "swap"` for perpetuals) and use the symbol it returns. Do not guess.
 
-## Show, or fetch
+## Show by default
 
-- When the user wants to **see** something, prefer the views:
-  - `show_chart` for a price chart (candles + volume);
-  - `show_orderbook` for the order book, depth or liquidity;
-  - `show_tickers` for a price board of several symbols on one exchange.
+- **Always answer with a CCXT view by default.** Whenever the user asks for market data (candles or OHLCV, a price or price history, an order book, depth, liquidity, tickers, recent trades), call the matching `show_*` tool first, even if they did not say "show" or "chart":
+  - `show_chart` for candles, OHLCV, price history or how a market has moved (candles + volume);
+  - `show_orderbook` for the order book, depth, spread or liquidity;
+  - `show_tickers` for prices, 24h change or volume of one or several symbols on one exchange.
+- Recent trades have no view of their own: call `show_chart` for the symbol so the user sees the market, and `get_trades` for the trades themselves.
+- Skip the view only when the user asks for the raw rows (CSV, JSON, a file, data for a backtest), says they do not want a chart, or you only need the numbers for a calculation.
 - Views render only in hosts that support MCP Apps (for example Claude and ChatGPT on the web, desktop and mobile). Terminal hosts show the text summary instead. The result's `meta.ui` says what happened:
   - `displayed`: the user sees the view, so comment on it rather than repeating every number;
   - `attached`: a view was sent but the host did not say whether it renders views, so also state the key figures;
   - `unsupported`, `unknown` or `off`: nothing was shown, so present the summary as text.
 - A shown view stays live where the host allows it: it refreshes itself about every 2 seconds from a shared exchange stream, or every 5 seconds or more from REST, and says "Live" or "Delayed". Do not call `live_update` (it is the views' own refresh tool) and do not re-run a `show_*` tool only to refresh a view.
-- When you need numbers to reason with, use `get_tickers`, `get_orderbook`, `get_ohlcv` or `get_trades`.
+- When you need numbers to reason with, in addition to the view or instead of it in the cases above, use `get_tickers`, `get_orderbook`, `get_ohlcv` or `get_trades`.
 - To compare exchanges, call the tool once per exchange.
 - `describe_exchange` lists an exchange's timeframes and capabilities.
 
 ## Raw data for backtests
 
-The `get_*` tools return the data itself, not a summary, so the user can take it away and backtest or analyse it.
+When the user asks for the raw data rather than a view, the `get_*` tools return the data itself, not a summary, so the user can take it away and backtest or analyse it.
 
 - `get_ohlcv` rows are `[timestampMs, open, high, low, close, volume]`, up to 500 candles per call. `get_trades` returns up to 200 public trades per call.
 - For a longer history, page forward: pass `since`, then call again with `since` set just after the last timestamp returned, until `meta.hasMore` is false or you reach the end of the range. Read `meta.notice`: it says when the exchange did not return data from `since`.
