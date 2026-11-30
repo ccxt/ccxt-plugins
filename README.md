@@ -82,7 +82,10 @@ The chart, order book and price board open as interactive views in Claude and Ch
 
 ## Trade from your assistant
 
-The hosted server only reads public market data. For your balances, orders and positions, and opt-in trading on 100+ exchanges, run the CCXT server on your own computer. Your API keys stay on your machine and the model never sees them. Trading stays off until you enable it per account, and every order is previewed and confirmed first.
+> [!NOTE]
+> For now, the hosted server only supports public market data. Private data (your balances, orders and positions) will be available on it in the future.
+
+Until then, for your balances, orders and positions, and opt-in trading on 100+ exchanges, run the CCXT server on your own computer. Your API keys stay on your machine and the model never sees them. Trading stays off until you enable it per account, and every order is previewed and confirmed first.
 
 <p>
   <a href="https://github.com/ccxt/ccxt/releases/download/ccxt-mcp-latest/ccxt-mcp.mcpb"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-desktop-dark.svg"><img alt="Claude Desktop: one-click local server" src=".github/assets/btn-desktop-light.svg" height="48"></picture></a>
