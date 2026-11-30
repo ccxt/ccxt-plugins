@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ccxt",
-  "version": "0.1.5",
-  "description": "Public crypto market data from major exchanges through the hosted CCXT MCP server: prices, order books, candles, recent trades and market search, with interactive charts. Plus skills for writing code with the CCXT library in TypeScript, Python, PHP, C#, Go, Java, Rust and the CLI. The server is read-only and needs no API keys.",
+  "version": "0.1.6",
+  "description": "Public crypto market data from major exchanges through the hosted CCXT MCP server: prices, order books, candles, recent trades, funding rates, open interest and market search, with interactive charts and tables, and route quotes from the CCXT order router. Plus skills for writing code with the CCXT library in TypeScript, Python, PHP, C#, Go, Java, Rust and the CLI. The server is read-only and needs no API keys.",
   "author": {
     "name": "CCXT",
     "url": "https://ccxt.com"
@@ -22,12 +22,14 @@
       "interface": {
         "displayName": "CCXT",
         "shortDescription": "Live crypto market data",
-        "longDescription": "CCXT is the open-source library that gives developers one API for many cryptocurrency exchanges. This plugin connects the assistant to the hosted CCXT server, which reads public market data from a curated set of major exchanges.\n\nWhat you can do:\n- Look up the latest price, 24h change and volume of a market, or compare it across exchanges.\n- See the order book: best bid and ask, spread and depth.\n- Get OHLCV candles and recent public trades.\n- Find the exact market symbol on an exchange, including perpetual swaps.\n- Open interactive views in the chat: a candlestick chart, an order-book depth view and a sortable price board.\n\nWho it is for: anyone who wants current exchange data in a conversation, such as traders checking a market, researchers and developers comparing venues.\n\nLimitations: the plugin is read-only and serves public data only. It does not place orders, move funds, read exchange accounts or balances, or give investment advice. No sign-in or API key is needed. Data comes from the exchanges' public APIs and may be a few seconds old (candles up to a minute).",
+        "longDescription": "CCXT is the open-source library that gives developers one API for many cryptocurrency exchanges. This plugin connects the assistant to the hosted CCXT server, which reads public market data from a curated set of major exchanges.\n\nWhat you can do:\n- Look up the latest price, 24h change and volume of a market, or compare it across exchanges.\n- See the order book: best bid and ask, spread and depth.\n- Get OHLCV candles and recent public trades.\n- List funding rates and open interest of perpetual swaps, current or over time.\n- Get a route quote: the best way to convert an amount of one asset into another across exchanges, from the CCXT order router. It is a quote only and places no orders.\n- Find the exact market symbol on an exchange, including perpetual swaps.\n- Open interactive views in the chat: a candlestick chart, an order-book depth view, a sortable price board, and sortable tables of recent trades, funding rates and open interest. Trades update live while the table is on screen.\n\nWho it is for: anyone who wants current exchange data in a conversation, such as traders checking a market, researchers and developers comparing venues.\n\nLimitations: the plugin is read-only and serves public data only. It does not place orders, move funds, read exchange accounts or balances, or give investment advice. No sign-in or API key is needed. Data comes from the exchanges' public APIs and may be a few seconds old (candles up to a minute).",
         "developerName": "CCXT",
         "category": "Finance",
         "capabilities": [
           "Read market data",
-          "Show charts"
+          "Show charts",
+          "Show tables",
+          "Quote routes"
         ],
         "websiteURL": "https://docs.ccxt.com/docs/mcp",
         "supportURL": "https://github.com/ccxt/ccxt/issues",
@@ -97,7 +99,7 @@
         "commerce_description": "This plugin does not sell products, process payments or execute trades."
       },
       "publication": {
-        "release_notes": "Initial release: read-only public market data from major exchanges, with interactive charts, order-book views and price boards."
+        "release_notes": "Initial release: read-only public market data from major exchanges (prices, order books, candles, trades, funding rates and open interest), with interactive charts, order-book views, price boards and tables, and route quotes from the CCXT order router. No sign-in, no trading."
       }
     }
   }
