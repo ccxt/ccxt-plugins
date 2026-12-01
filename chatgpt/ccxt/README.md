@@ -2,6 +2,8 @@
 
 This plugin connects ChatGPT or Codex to the **hosted CCXT MCP server** at `https://mcp.ccxt.com/mcp` and adds a skill that teaches the assistant how to use it, plus skills for writing code with the CCXT library. Nothing runs on your computer, and no exchange account or API key is needed.
 
+CCXT runs through a hosted MCP server. Use it in ChatGPT on the web, desktop, and mobile where plugins are available to your account, including ChatGPT Work in the cloud. No local server or desktop runtime is required. Interactive views are available in ChatGPT clients that support them.
+
 Ask for prices, order books, OHLCV candles, recent trades and market listings on a curated set of major cryptocurrency exchanges. ChatGPT can also show an interactive candlestick chart, an order-book depth view or a price board in the chat.
 
 The server is **read-only and public**. It does not place orders, move funds or read exchange accounts. For balances, orders, positions and opt-in trading, use the local CCXT MCP server (`ccxt-mcp` on npm), which keeps your API keys on your own machine: see the [CCXT MCP docs](https://docs.ccxt.com/docs/mcp).
