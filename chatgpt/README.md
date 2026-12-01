@@ -8,4 +8,4 @@
 
 Files: [`../.agents/plugins/marketplace.json`](../.agents/plugins/marketplace.json) and [`ccxt/`](ccxt/).
 
-For the OpenAI directory, upload a ZIP of the contents of `ccxt/` (with `plugin.json` and `mcp.json` at the root of the ZIP) at platform.openai.com/plugins.
+For the OpenAI directory, upload a ZIP of the contents of `ccxt/` (with `plugin.json` and `mcp.json` at the root of the ZIP) at platform.openai.com/plugins, without `.app.json` and without the `"apps"` line in `plugin.json`: OpenAI refuses packages with app references. `.app.json` links the installed plugin to the CCXT app registered in the CCXT OpenAI organization, so ChatGPT serves the tools through that app (views render, and the tools are there in cloud runs too) instead of only as a local MCP server.
