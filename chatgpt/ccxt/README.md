@@ -15,6 +15,7 @@ Install: see [../README.md](../README.md).
 | File | Purpose |
 |---|---|
 | `plugin.json` | the plugin manifest (Agent Plugins format) with the OpenAI listing, review test cases and icons under `extensions["com.openai"]` |
+| `.app.json` | links the plugin to the CCXT app registered with OpenAI (`asdk_app_…`), so ChatGPT renders the views and offers the tools in every chat. Left out of the directory ZIP, which may not contain app references |
 | `mcp.json` | the hosted server (`"type": "streamable-http"`, `https://mcp.ccxt.com/mcp`) |
 | `skills/ccxt/SKILL.md` | how the assistant uses the tools |
 | `skills/ccxt-<language>/SKILL.md` | how to write code with the CCXT library: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
