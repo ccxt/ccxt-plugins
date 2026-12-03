@@ -28,6 +28,15 @@ def version_tuple(version, where):
     return tuple(int(x) for x in match.groups())
 
 
+# Versions deliberately set back once, accepted even though they are lower than base's: the
+# plugins were reset to 0.0.1 for their first directory submissions (Dec 2026). A later change
+# must still raise the version above 0.0.1, so this allows nothing after the reset lands.
+RESETS = {
+    'claude/ccxt/.claude-plugin/plugin.json': '0.0.1',
+    'claude/ccxt-local/.claude-plugin/plugin.json': '0.0.1',
+    'chatgpt/ccxt/plugin.json': '0.0.1',
+}
+
 base = sys.argv[1]
 failed = False
 for directory, manifest in PLUGINS.items():
@@ -39,6 +48,9 @@ for directory, manifest in PLUGINS.items():
         print(f'{directory}: new plugin')
         continue
     after = json.load(open(manifest)).get('version')
+    if RESETS.get(manifest) == after and version_tuple(after, manifest) < version_tuple(before, f'{base}:{manifest}'):
+        print(f'{directory}: {before} -> {after} (one-time reset)')
+        continue
     if version_tuple(after, manifest) <= version_tuple(before, f'{base}:{manifest}'):
         print(f'::error file={manifest}::{directory} changed but its version stayed {after} '
               f'(main has {before}); raise it, e.g. python3 scripts/bump-version.py {manifest}')
