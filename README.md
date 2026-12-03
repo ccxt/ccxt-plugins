@@ -128,7 +128,9 @@ Every skill here is a copy from ccxt/ccxt `master`; the list of skills each plug
 
 Manifests and READMEs are maintained here, not copied. Claude Code only updates an installed plugin when its `version` changes, so a PR that changes anything a plugin ships must raise that plugin's version (`python3 scripts/bump-version.py <manifest>`); [`check-versions.yml`](.github/workflows/check-versions.yml) fails the PR otherwise, and validates the manifests.
 
-Marketplace files: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) for Claude, [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) for ChatGPT and Codex. The README artwork is in [`.github/assets`](.github/assets); the demo is recorded from the real views against the production server.
+Marketplace files: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) for Claude, [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) for ChatGPT and Codex.
+
+Releases: push a tag such as `v0.0.1` and [`release.yml`](.github/workflows/release.yml) builds and checks the ZIPs ([`scripts/build-release.py`](scripts/build-release.py)) and attaches them to a GitHub release: `ccxt-openai-<version>.zip` to upload at platform.openai.com/plugins (only the usage skill, no `.app.json`, which OpenAI refuses), and `ccxt-claude-<version>.zip` / `ccxt-local-claude-<version>.zip` for the Claude plugins. Run it by hand from the Actions tab to get the ZIPs without a release. The README artwork is in [`.github/assets`](.github/assets); the demo is recorded from the real views against the production server.
 
 </details>
 
