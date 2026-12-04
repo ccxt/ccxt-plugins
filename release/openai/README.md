@@ -9,7 +9,7 @@ The server is read-only and public. It does not place orders, move funds or read
 | File | Purpose |
 |---|---|
 | `plugin.json` | the plugin manifest, with the listing, review test cases and icons under `extensions["com.openai"]` |
-| `mcp.json` | the hosted server (`https://mcp.ccxt.com/mcp`, streamable HTTP, no authentication) |
+| `mcp.json` | the hosted server (`https://mcp.ccxt.com/mcp`, streamable HTTP), declared with no authentication (`extensions["com.openai"].auth.type` is `"none"`) |
 | `skills/ccxt/SKILL.md` | how the assistant uses the tools |
 | `assets/` | logo and composer icons |
 

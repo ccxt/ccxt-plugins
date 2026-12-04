@@ -30,8 +30,8 @@ def version_tuple(version, where):
 
 # Versions deliberately set back once, accepted even though they are not higher than base's:
 # the plugins were reset to 0.0.1 for their first directory submissions (Dec 2026), and changes
-# before that first release keep 0.0.1. Remove this once v0.0.1 is released; any change after
-# it must raise the version again.
+# before the first directory submissions keep 0.0.1. Remove this once 0.0.1 is published in
+# the plugin directories; any change after that must raise the version again.
 RESETS = {
     'claude/ccxt/.claude-plugin/plugin.json': '0.0.1',
     'claude/ccxt-local/.claude-plugin/plugin.json': '0.0.1',

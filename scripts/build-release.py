@@ -71,7 +71,11 @@ def check_openai(entries):
     mcp = json.loads(files['mcp.json'])
     try:
         import jsonschema
-        for name, document in (('plugin', plugin), ('mcp', mcp)):
+        # Each server's extensions["com.openai"] (its auth) is OpenAI's own addition, which the
+        # Agent Plugins schema does not list; check the rest of the server against the schema.
+        portable = {**mcp, 'mcpServers': {key: {k: v for k, v in server.items() if k != 'extensions'}
+                                           for key, server in mcp.get('mcpServers', {}).items()}}
+        for name, document in (('plugin', plugin), ('mcp', portable)):
             with open(os.path.join(ROOT, 'scripts', 'schemas', f'agent-plugins-1.0.0-{name}.schema.json')) as handle:
                 for problem in jsonschema.Draft202012Validator(json.load(handle)).iter_errors(document):
                     fail(f'openai {name}.json: {problem.message} at {list(problem.absolute_path)}')
@@ -96,6 +100,13 @@ def check_openai(entries):
     for key, server in servers.items():
         if not str(server.get('url', '')).startswith('https://') or server.get('headers'):
             fail(f'openai: MCP server {key} needs an https url and no headers')
+        extensions = server.get('extensions', {})
+        if set(extensions) - {'com.openai'}:
+            fail(f'openai: MCP server {key} has extensions other than com.openai')
+        auth = extensions.get('com.openai', {}).get('auth', {})
+        if auth.get('type') not in ('none', 'oauth', 'mixed', 'api_key'):
+            fail(f'openai: MCP server {key} must declare extensions["com.openai"].auth.type '
+                 '(none, oauth, mixed or api_key); the upload is refused without it')
     interface = openai.get('interface', {})
     for field, limit in (('displayName', 30), ('shortDescription', 30), ('longDescription', 4000), ('developerName', 80)):
         value = interface.get(field, '')
