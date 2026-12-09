@@ -6,7 +6,8 @@ name: Sync skills from ccxt/ccxt
 #
 # Updates reaching users: Claude Code treats a plugin as updated only when its "version"
 # changes (a pinned version keeps users on the cached copy whatever is pushed), so every plugin
-# whose files the sync changed gets its patch version raised. ChatGPT and Codex get the same.
+# whose files the sync changed gets its patch version raised. ChatGPT and Codex get the same,
+# and so do the Hermes packages (Hermes itself updates by commit, see hermes/README.md).
 # A change made here by hand must raise the version too: check-versions.yml enforces it on PRs.
 #
 # GitHub turns off scheduled workflows in a public repository after 60 days without activity;
@@ -63,17 +64,17 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             scripts/sync-from-ccxt.sh _ccxt
-            if [ -z "$(git status --porcelain -- claude chatgpt)" ]; then
+            if [ -z "$(git status --porcelain -- claude chatgpt hermes)" ]; then
               echo "skills already in sync with ccxt/ccxt@${src}"
               exit 0
             fi
-            for dir in claude/ccxt claude/ccxt-local chatgpt/ccxt; do
+            for dir in claude/ccxt claude/ccxt-local chatgpt/ccxt hermes/ccxt hermes/ccxt-local; do
               [ -z "$(git status --porcelain -- "$dir")" ] && continue
               manifest="$dir/.claude-plugin/plugin.json"
               [ -f "$manifest" ] || manifest="$dir/plugin.json"
               python3 scripts/bump-version.py "$manifest"
             done
-            git add -A -- claude chatgpt
+            git add -A -- claude chatgpt hermes
             git commit -q -m "Sync skills from ccxt/ccxt@${src}"
             if git push origin HEAD:main; then
               exit 0
