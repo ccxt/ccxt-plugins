@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ccxt-local",
+  "version": "0.0.1",
+  "description": "The local CCXT MCP server (npx -y ccxt-mcp) plus its usage skill: runs on your computer and connects Hermes to 100+ crypto exchanges and prediction markets for market data, balances and opt-in trading, with API keys kept on your machine.",
+  "author": {
+    "name": "CCXT",
+    "url": "https://ccxt.com"
+  },
+  "homepage": "https://docs.ccxt.com/docs/mcp#local-server",
+  "repository": "https://github.com/ccxt/ccxt-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ccxt",
+    "crypto",
+    "cryptocurrency",
+    "exchange",
+    "trading",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "ccxt": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
