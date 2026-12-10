@@ -37,9 +37,8 @@ jobs:
         run: |
           pip install --quiet jsonschema
           python3 - <<'PY'
-          import json, urllib.request, jsonschema
-          base = 'https://agent-plugins.org/schemas/1.0.0/'
-          plugin, mcp = (json.load(urllib.request.urlopen(base + n)) for n in ('plugin.schema.json', 'mcp.schema.json'))
+          import json, jsonschema
+          plugin, mcp = (json.load(open(f'scripts/schemas/agent-plugins-1.0.0-{n}.schema.json')) for n in ('plugin', 'mcp'))
           for path in ('chatgpt/ccxt/plugin.json', 'hermes/ccxt/plugin.json', 'hermes/ccxt-local/plugin.json'):
               jsonschema.validate(json.load(open(path)), plugin)
               print(path, 'is valid')
@@ -49,3 +48,9 @@ jobs:
               jsonschema.validate(json.load(open(path)), mcp)
               print(path, 'is valid')
           PY
+
+      # the sync writes the same skills to every copy; a hand edit to one copy would drift
+      - name: The Hermes skills match the Claude copies
+        run: |
+          diff -r claude/ccxt/skills hermes/ccxt/skills
+          diff -r claude/ccxt-local/skills hermes/ccxt-local/skills

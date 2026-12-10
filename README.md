@@ -117,8 +117,8 @@ For setup in each host, the safety model and how to enable trading, see the [loc
 
 | Plugin | For | Gives your assistant |
 |---|---|---|
-| [`ccxt`](claude/ccxt) | Claude, Claude Code, Codex, ChatGPT ([OpenAI copy](chatgpt/ccxt)), Hermes Agent ([Hermes copy](hermes/ccxt)) | the hosted server, a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
-| [`ccxt-local`](claude/ccxt-local) | Claude Code, Hermes Agent ([Hermes copy](hermes/ccxt-local)) | the CCXT server on your computer (`npx -y ccxt-mcp`) and its skill |
+| [`ccxt`](claude/ccxt) | Claude, Claude Code, Codex, ChatGPT ([OpenAI copy](chatgpt/ccxt)), Hermes Agent ([Hermes copy](hermes)) | the hosted server, a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
+| [`ccxt-local`](claude/ccxt-local) | Claude Code, Hermes Agent ([Hermes copy](hermes)) | the CCXT server on your computer (`npx -y ccxt-mcp`) and its skill |
 
 The plugins are thin: manifests, skills and icons, with no CCXT code, so installing one downloads a few kilobytes rather than the CCXT codebase. The source of truth is [ccxt/ccxt](https://github.com/ccxt/ccxt): `mcp/hosted/plugin`, `mcp/plugin` and `.claude/skills`. Full docs: [docs.ccxt.com/docs/mcp](https://docs.ccxt.com/docs/mcp). Report problems at [ccxt/ccxt issues](https://github.com/ccxt/ccxt/issues).
 

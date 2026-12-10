@@ -7,7 +7,10 @@
       "args": [
         "-y",
         "ccxt-mcp"
-      ]
+      ],
+      "env": {
+        "CCXT_MCP_CONFIG": "${CCXT_MCP_CONFIG}"
+      }
     }
   }
 }
