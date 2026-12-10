@@ -4,8 +4,8 @@ Two [Hermes Agent](https://github.com/NousResearch/hermes-agent) packages in the
 
 | Package | Gives Hermes |
 |---|---|
-| [`ccxt`](ccxt) | the hosted CCXT server (`https://mcp.ccxt.com/mcp`: public market data, read-only, no keys), a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
-| [`ccxt-local`](ccxt-local) | the CCXT server on your computer (`npx -y ccxt-mcp`, Node.js 20+) for balances, orders, positions and opt-in trading, and its skill |
+| [`ccxt`](ccxt#readme) | the hosted CCXT server (`https://mcp.ccxt.com/mcp`: public market data, read-only, no keys), a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
+| [`ccxt-local`](ccxt-local#readme) | the CCXT server on your computer (`npx -y ccxt-mcp`, Node.js 20+) for balances, orders, positions and opt-in trading, and its skill |
 
 ## Install
 
@@ -17,7 +17,14 @@ hermes plugins install ccxt/ccxt-plugins/hermes/ccxt --enable
 hermes plugins install ccxt/ccxt-plugins/hermes/ccxt-local --enable
 ```
 
-Hermes installs packages disabled; `--enable` turns it on in the same step (or run `hermes plugins enable ccxt` later). Start a new chat and the tools appear as `mcp__ccxt__*` and `mcp__ccxt_local__*`. The two packages can be enabled together.
+**Hermes Desktop**: in the plugin install dialog, paste a package's folder URL, not the repository URL (the repository root holds no package, so Hermes reports "No agent or desktop plugin artifacts found"):
+
+```
+https://github.com/ccxt/ccxt-plugins/tree/main/hermes/ccxt
+https://github.com/ccxt/ccxt-plugins/tree/main/hermes/ccxt-local
+```
+
+The CLI installs packages disabled; `--enable` turns it on in the same step (or run `hermes plugins enable ccxt` later). Start a new chat and the tools appear as `mcp__ccxt__*` and `mcp__ccxt_local__*`. The two packages can be enabled together. `ccxt-local` needs Hermes 0.22.3 or later.
 
 If your Hermes `config.yaml` already has a `ccxt` or `ccxt-local` entry under `mcp_servers` (other hosts' guides name the local server `ccxt`), that entry wins and the package's server of that name is skipped. Remove or rename it first.
 

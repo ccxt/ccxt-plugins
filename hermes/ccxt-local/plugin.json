@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ccxt-local",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "The local CCXT MCP server (npx -y ccxt-mcp) plus its usage skill: runs on your computer and connects Hermes to 100+ crypto exchanges and prediction markets for market data, balances and opt-in trading, with API keys kept on your machine.",
   "author": {
     "name": "CCXT",
