@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ccxt-local": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "ccxt-mcp"
+      ],
+      "env": {
+        "CCXT_MCP_CONFIG": "${CCXT_MCP_CONFIG}"
+      }
+    }
+  }
+}

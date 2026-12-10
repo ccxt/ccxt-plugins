@@ -33,12 +33,24 @@ jobs:
             claude plugin validate --strict "$dir"
           done
 
-      - name: Validate the OpenAI plugin against its schema
+      - name: Validate the OpenAI plugin and Hermes packages against their schemas
         run: |
           pip install --quiet jsonschema
           python3 - <<'PY'
-          import json, urllib.request, jsonschema
-          schema = json.load(urllib.request.urlopen('https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'))
-          jsonschema.validate(json.load(open('chatgpt/ccxt/plugin.json')), schema)
-          print('chatgpt/ccxt/plugin.json is valid')
+          import json, jsonschema
+          plugin, mcp = (json.load(open(f'scripts/schemas/agent-plugins-1.0.0-{n}.schema.json')) for n in ('plugin', 'mcp'))
+          for path in ('chatgpt/ccxt/plugin.json', 'hermes/ccxt/plugin.json', 'hermes/ccxt-local/plugin.json'):
+              jsonschema.validate(json.load(open(path)), plugin)
+              print(path, 'is valid')
+          # the ChatGPT mcp.json carries a com.openai extension the strict schema refuses; Hermes
+          # refuses unknown fields on a server, so its copies must pass the schema as is
+          for path in ('hermes/ccxt/mcp.json', 'hermes/ccxt-local/mcp.json'):
+              jsonschema.validate(json.load(open(path)), mcp)
+              print(path, 'is valid')
           PY
+
+      # the sync writes the same skills to every copy; a hand edit to one copy would drift
+      - name: The Hermes skills match the Claude copies
+        run: |
+          diff -r claude/ccxt/skills hermes/ccxt/skills
+          diff -r claude/ccxt-local/skills hermes/ccxt-local/skills
