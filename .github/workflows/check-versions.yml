@@ -33,6 +33,9 @@ jobs:
             claude plugin validate --strict "$dir"
           done
 
+      - name: Validate the Grok marketplace and plugin
+        run: python3 scripts/check-grok.py
+
       - name: Validate the OpenAI plugin and Hermes packages against their schemas
         run: |
           pip install --quiet jsonschema

@@ -64,17 +64,18 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             scripts/sync-from-ccxt.sh _ccxt
-            if [ -z "$(git status --porcelain -- claude chatgpt hermes)" ]; then
+            if [ -z "$(git status --porcelain -- claude chatgpt hermes grok)" ]; then
               echo "skills already in sync with ccxt/ccxt@${src}"
               exit 0
             fi
-            for dir in claude/ccxt claude/ccxt-local chatgpt/ccxt hermes/ccxt hermes/ccxt-local; do
+            for dir in claude/ccxt claude/ccxt-local chatgpt/ccxt hermes/ccxt hermes/ccxt-local grok/ccxt; do
               [ -z "$(git status --porcelain -- "$dir")" ] && continue
               manifest="$dir/.claude-plugin/plugin.json"
+              [ -f "$manifest" ] || manifest="$dir/.grok-plugin/plugin.json"
               [ -f "$manifest" ] || manifest="$dir/plugin.json"
               python3 scripts/bump-version.py "$manifest"
             done
-            git add -A -- claude chatgpt hermes
+            git add -A -- claude chatgpt hermes grok
             git commit -q -m "Sync skills from ccxt/ccxt@${src}"
             if git push origin HEAD:main; then
               exit 0

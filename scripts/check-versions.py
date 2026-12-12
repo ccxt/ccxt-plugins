@@ -2,7 +2,7 @@
 
     python3 scripts/check-versions.py <base commit>
 
-Claude Code only updates an installed plugin when its version changes, so a change shipped
+Claude Code and Grok only update an installed plugin when its version changes, so a change shipped
 under an old version never reaches the people who installed it. Hermes follows a pinned
 commit instead, but its packages are versioned the same way so every copy says what it holds.
 """
@@ -17,6 +17,7 @@ PLUGINS = {
     'chatgpt/ccxt': 'chatgpt/ccxt/plugin.json',
     'hermes/ccxt': 'hermes/ccxt/plugin.json',
     'hermes/ccxt-local': 'hermes/ccxt-local/plugin.json',
+    'grok/ccxt': 'grok/ccxt/.grok-plugin/plugin.json',
 }
 
 
