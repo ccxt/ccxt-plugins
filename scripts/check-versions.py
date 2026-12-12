@@ -2,7 +2,7 @@
 
     python3 scripts/check-versions.py <base commit>
 
-Claude Code only updates an installed plugin when its version changes, so a change shipped
+Claude Code (and Grok, for a plugin it installed) only updates an installed plugin when its version changes, so a change shipped
 under an old version never reaches the people who installed it.
 """
 import json
@@ -14,6 +14,7 @@ PLUGINS = {
     'claude/ccxt': 'claude/ccxt/.claude-plugin/plugin.json',
     'claude/ccxt-local': 'claude/ccxt-local/.claude-plugin/plugin.json',
     'chatgpt/ccxt': 'chatgpt/ccxt/plugin.json',
+    'grok/ccxt': 'grok/ccxt/.grok-plugin/plugin.json',
 }
 
 

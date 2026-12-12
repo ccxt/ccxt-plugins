@@ -78,6 +78,7 @@ for s in $CODING_SKILLS; do main_skills+=("$s=$SRC/.claude/skills/$s"); done
 
 stage claude/ccxt "${main_skills[@]}"
 stage chatgpt/ccxt "${main_skills[@]}"
+stage grok/ccxt "${main_skills[@]}"
 stage claude/ccxt-local "ccxt-mcp=$SRC/.claude/skills/ccxt-mcp"
 
 for pair in "${STAGED[@]}"; do
