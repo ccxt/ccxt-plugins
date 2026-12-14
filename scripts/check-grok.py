@@ -33,7 +33,9 @@ def load(path):
 def check_plugin(entry_name, directory):
     manifest_path = f'{directory}/.grok-plugin/plugin.json'
     manifest = load(manifest_path)
-    if manifest is None:
+    if not isinstance(manifest, dict):
+        if manifest is not None:
+            error(manifest_path, 'is not a JSON object')
         return
     if manifest.get('name') != entry_name:
         error(manifest_path, f'name {manifest.get("name")!r} is not the marketplace entry name {entry_name!r}')
@@ -47,15 +49,15 @@ def check_plugin(entry_name, directory):
     mcp_path = f'{directory}/.mcp.json'
     mcp = load(mcp_path)
     if mcp is not None:
-        servers = mcp.get('mcpServers')
+        servers = mcp.get('mcpServers') if isinstance(mcp, dict) else None
         if not isinstance(servers, dict) or not servers:
             error(mcp_path, 'no mcpServers')
         else:
             for name, server in servers.items():
-                if not str(server.get('url', '')).startswith('https://'):
+                if not isinstance(server, dict) or not str(server.get('url', '')).startswith('https://'):
                     error(mcp_path, f'server {name} has no https url')
     skills = os.path.join(ROOT, directory, 'skills')
-    names = sorted(os.listdir(skills)) if os.path.isdir(skills) else []
+    names = sorted(n for n in os.listdir(skills) if os.path.isdir(os.path.join(skills, n))) if os.path.isdir(skills) else []
     if not names:
         error(directory, 'no skills')
     for name in names:
@@ -73,11 +75,20 @@ def check_plugin(entry_name, directory):
 
 market_path = '.grok-plugin/marketplace.json'
 market = load(market_path)
-if market is not None:
+if market is not None and not isinstance(market, dict):
+    error(market_path, 'is not a JSON object')
+elif market is not None:
     for key in ('name', 'owner', 'plugins'):
         if key not in market:
             error(market_path, f'no {key}')
-    for entry in market.get('plugins', []):
+    plugins = market.get('plugins')
+    if not isinstance(plugins, list):
+        error(market_path, 'plugins is not a list')
+        plugins = []
+    for entry in plugins:
+        if not isinstance(entry, dict):
+            error(market_path, 'a plugins entry is not an object')
+            continue
         name = entry.get('name', '')
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name):
             error(market_path, f'plugin name {name!r} is not kebab-case')
@@ -86,11 +97,11 @@ if market is not None:
         if not path:
             error(market_path, f'{name}: source has no local path')
             continue
-        directory = os.path.normpath(path)
-        if os.path.isabs(directory) or directory.startswith('..'):
+        real = os.path.realpath(os.path.join(ROOT, path))
+        if os.path.isabs(path) or os.path.commonpath([real, os.path.realpath(ROOT)]) != os.path.realpath(ROOT):
             error(market_path, f'{name}: path {path} leaves the repository')
             continue
-        check_plugin(name, directory)
+        check_plugin(name, os.path.relpath(real, os.path.realpath(ROOT)))
 
 for e in errors:
     print(f'::error::{e}')
