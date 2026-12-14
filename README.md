@@ -44,6 +44,14 @@ codex plugin add ccxt@ccxt
 
 **Claude web and desktop**: the **Add to Claude** button above adds the server as a connector, on every plan. On a paid plan you can install the plugin instead, which also brings the skills: **Customize > Plugins > Add > Add marketplace**, enter `ccxt/ccxt-plugins`, add **CCXT**, then connect it on the plugin's **Connectors** tab.
 
+**Grok Build** (the `grok` CLI): the plugin adds the server and the CCXT skills in one step.
+
+```bash
+grok plugin install ccxt/ccxt-plugins#grok/ccxt
+```
+
+Or run `grok plugin marketplace add ccxt/ccxt-plugins` and install **CCXT** from the **Marketplace** tab of `/plugins`. On grok.com and in the Grok apps, add `https://mcp.ccxt.com/mcp` under **Connectors > New Connector > Custom**.
+
 **ChatGPT web and mobile**: open [Plugins](https://chatgpt.com/plugins), select **+** then **Add custom MCP server**, paste `https://mcp.ccxt.com/mcp` and choose **No authentication** ([step by step](https://docs.ccxt.com/docs/mcp#chatgpt-web)).
 
 **Hermes Agent**: installs the server and the CCXT skills, enabled in one step ([details](hermes)).
@@ -66,6 +74,7 @@ hermes plugins install ccxt/ccxt-plugins/hermes/ccxt --enable
   ```
 
 - **Gemini CLI:** `gemini mcp add --transport http ccxt https://mcp.ccxt.com/mcp`
+- **Grok Build, server only:** `grok mcp add --transport http ccxt https://mcp.ccxt.com/mcp`
 - **Cursor or VS Code by hand:** `{ "mcpServers": { "ccxt": { "url": "https://mcp.ccxt.com/mcp" } } }` in `~/.cursor/mcp.json`, or `{ "servers": { "ccxt": { "type": "http", "url": "https://mcp.ccxt.com/mcp" } } }` in `.vscode/mcp.json`.
 - **Teams:** on Claude Team and Enterprise, an Owner adds the marketplace for everyone under **Organization settings > Plugins & skills > Add > Sync from GitHub**. On a ChatGPT workspace, an admin imports `https://github.com/ccxt/ccxt-plugins` under **Admin > Plugins > Add > Import marketplace**.
 - **Stop the approval prompts:** every tool on the hosted server is read-only. In Claude, open **Customize > Connectors > CCXT** and set **Tool permissions** to **Always allow**. In Claude Code, add `"mcp__plugin_ccxt_ccxt__*"` to `permissions.allow`.
@@ -117,7 +126,7 @@ For setup in each host, the safety model and how to enable trading, see the [loc
 
 | Plugin | For | Gives your assistant |
 |---|---|---|
-| [`ccxt`](claude/ccxt) | Claude, Claude Code, Codex, ChatGPT ([OpenAI copy](chatgpt/ccxt)), Hermes Agent ([Hermes copy](hermes)) | the hosted server, a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
+| [`ccxt`](claude/ccxt) | Claude, Claude Code, Codex, ChatGPT ([OpenAI copy](chatgpt/ccxt)), Hermes Agent ([Hermes copy](hermes)), Grok Build ([Grok copy](grok/ccxt)) | the hosted server, a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
 | [`ccxt-local`](claude/ccxt-local) | Claude Code, Hermes Agent ([Hermes copy](hermes)) | the CCXT server on your computer (`npx -y ccxt-mcp`) and its skill |
 
 The plugins are thin: manifests, skills and icons, with no CCXT code, so installing one downloads a few kilobytes rather than the CCXT codebase. The source of truth is [ccxt/ccxt](https://github.com/ccxt/ccxt): `mcp/hosted/plugin`, `mcp/plugin` and `.claude/skills`. Full docs: [docs.ccxt.com/docs/mcp](https://docs.ccxt.com/docs/mcp). Report problems at [ccxt/ccxt issues](https://github.com/ccxt/ccxt/issues).
@@ -133,9 +142,9 @@ Claude Code doesn't auto-update plugins from this marketplace by default. Run `c
 
 Every skill here is a copy from ccxt/ccxt `master`; the list of skills each plugin ships is fixed in [`scripts/sync-from-ccxt.sh`](scripts/sync-from-ccxt.sh). [`sync-from-ccxt.yml`](.github/workflows/sync-from-ccxt.yml) runs it every six hours (or by hand from the Actions tab, on `main`), raises the patch version of each plugin that changed, and commits to `main`. Edit skills in ccxt/ccxt, not here: the next sync overwrites a change made here. If a listed skill is renamed or removed upstream, the sync fails until the list is updated.
 
-Manifests and READMEs are maintained here, not copied. Claude Code only updates an installed plugin when its `version` changes, so a PR that changes anything a plugin ships must raise that plugin's version (`python3 scripts/bump-version.py <manifest>`); [`check-versions.yml`](.github/workflows/check-versions.yml) fails the PR otherwise, and validates the manifests.
+Manifests and READMEs are maintained here, not copied. Claude Code and Grok only update an installed plugin when its `version` changes, so a PR that changes anything a plugin ships must raise that plugin's version (`python3 scripts/bump-version.py <manifest>`); [`check-versions.yml`](.github/workflows/check-versions.yml) fails the PR otherwise, and validates the manifests.
 
-Marketplace files: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) for Claude, [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) for ChatGPT and Codex. Hermes Agent installs straight from this repository ([`hermes`](hermes)).
+Marketplace files: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) for Claude, [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) for ChatGPT and Codex. Hermes Agent installs straight from this repository ([`hermes`](hermes)). [`.grok-plugin/marketplace.json`](.grok-plugin/marketplace.json) is for Grok Build: Grok reads it before the Claude one, so Grok users get the Grok copy, and [`scripts/check-grok.py`](scripts/check-grok.py) checks it.
 
 Releases: push a tag such as `v0.0.1` and [`release.yml`](.github/workflows/release.yml) builds and checks the ZIPs ([`scripts/build-release.py`](scripts/build-release.py)) and attaches them to a GitHub release: `ccxt-openai-<version>.zip` to upload at platform.openai.com/plugins (only the usage skill, no `.app.json`, which OpenAI refuses), and `ccxt-claude-<version>.zip` / `ccxt-local-claude-<version>.zip` for the Claude plugins. Run it by hand from the Actions tab to get the ZIPs without a release. The README artwork is in [`.github/assets`](.github/assets); the demo is recorded from the real views against the production server.
 
