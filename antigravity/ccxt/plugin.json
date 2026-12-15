@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ccxt",
+  "displayName": "CCXT",
+  "version": "0.0.1",
+  "description": "Public crypto market data from major exchanges through the hosted CCXT MCP server: prices, order books, candles, trades, funding rates, open interest and route quotes. Read-only, no API keys.",
+  "logo": "./assets/logo.png",
+  "suggestedPrompts": [
+    "What is BTC/USDT trading at on Binance, Coinbase and Kraken right now?",
+    "Show me the last 48 hours of ETH/USDT 1h candles on OKX",
+    "Compare BTC perpetual funding rates on Binance, Bybit and OKX"
+  ],
+  "author": {
+    "name": "CCXT",
+    "url": "https://ccxt.com"
+  },
+  "homepage": "https://docs.ccxt.com/docs/mcp",
+  "repository": "https://github.com/ccxt/ccxt-plugins",
+  "license": "MIT",
+  "keywords": [
+    "ccxt",
+    "crypto",
+    "cryptocurrency",
+    "exchange",
+    "market-data"
+  ]
+}

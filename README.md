@@ -52,6 +52,13 @@ grok plugin install ccxt/ccxt-plugins#grok/ccxt
 
 Or run `grok plugin marketplace add ccxt/ccxt-plugins` and install **CCXT** from the **Marketplace** tab of `/plugins`. On grok.com and in the Grok apps, add `https://mcp.ccxt.com/mcp` under **Connectors > New Connector > Custom**.
 
+**Antigravity** (the `agy` CLI, which replaced Gemini CLI): the plugin adds the server and the CCXT skill. `agy plugin install` takes a folder, so clone this repository first ([details](antigravity/ccxt)).
+
+```bash
+git clone --depth 1 https://github.com/ccxt/ccxt-plugins
+agy plugin install ./ccxt-plugins/antigravity/ccxt
+```
+
 **ChatGPT web and mobile**: open [Plugins](https://chatgpt.com/plugins), select **+** then **Add custom MCP server**, paste `https://mcp.ccxt.com/mcp` and choose **No authentication** ([step by step](https://docs.ccxt.com/docs/mcp#chatgpt-web)).
 
 **Hermes Agent**: installs the server and the CCXT skills, enabled in one step ([details](hermes)).
@@ -73,7 +80,7 @@ hermes plugins install ccxt/ccxt-plugins/hermes/ccxt --enable
   url = "https://mcp.ccxt.com/mcp"
   ```
 
-- **Gemini CLI:** `gemini mcp add --transport http ccxt https://mcp.ccxt.com/mcp`
+- **Gemini CLI** (retired for most users in June 2026; use the Antigravity plugin above): `gemini mcp add --transport http ccxt https://mcp.ccxt.com/mcp`
 - **Grok Build, server only:** `grok mcp add --transport http ccxt https://mcp.ccxt.com/mcp`
 - **Cursor or VS Code by hand:** `{ "mcpServers": { "ccxt": { "url": "https://mcp.ccxt.com/mcp" } } }` in `~/.cursor/mcp.json`, or `{ "servers": { "ccxt": { "type": "http", "url": "https://mcp.ccxt.com/mcp" } } }` in `.vscode/mcp.json`.
 - **Teams:** on Claude Team and Enterprise, an Owner adds the marketplace for everyone under **Organization settings > Plugins & skills > Add > Sync from GitHub**. On a ChatGPT workspace, an admin imports `https://github.com/ccxt/ccxt-plugins` under **Admin > Plugins > Add > Import marketplace**.
@@ -126,7 +133,7 @@ For setup in each host, the safety model and how to enable trading, see the [loc
 
 | Plugin | For | Gives your assistant |
 |---|---|---|
-| [`ccxt`](claude/ccxt) | Claude, Claude Code, Codex, ChatGPT ([OpenAI copy](chatgpt/ccxt)), Hermes Agent ([Hermes copy](hermes)), Grok Build ([Grok copy](grok/ccxt)) | the hosted server, a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
+| [`ccxt`](claude/ccxt) | Claude, Claude Code, Codex, ChatGPT ([OpenAI copy](chatgpt/ccxt)), Hermes Agent ([Hermes copy](hermes)), Grok Build ([Grok copy](grok/ccxt)), Antigravity ([Antigravity copy](antigravity/ccxt), usage skill only) | the hosted server, a skill for using it, and the CCXT coding skills: `ccxt-typescript`, `ccxt-python`, `ccxt-php`, `ccxt-csharp`, `ccxt-go`, `ccxt-java`, `ccxt-rust`, `ccxt-cli` |
 | [`ccxt-local`](claude/ccxt-local) | Claude Code, Hermes Agent ([Hermes copy](hermes)) | the CCXT server on your computer (`npx -y ccxt-mcp`) and its skill |
 
 The plugins are thin: manifests, skills and icons, with no CCXT code, so installing one downloads a few kilobytes rather than the CCXT codebase. The source of truth is [ccxt/ccxt](https://github.com/ccxt/ccxt): `mcp/hosted/plugin`, `mcp/plugin` and `.claude/skills`. Full docs: [docs.ccxt.com/docs/mcp](https://docs.ccxt.com/docs/mcp). Report problems at [ccxt/ccxt issues](https://github.com/ccxt/ccxt/issues).
