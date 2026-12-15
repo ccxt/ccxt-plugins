@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ccxt": {
+      "serverUrl": "https://mcp.ccxt.com/mcp"
+    }
+  }
+}

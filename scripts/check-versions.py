@@ -18,6 +18,7 @@ PLUGINS = {
     'hermes/ccxt': 'hermes/ccxt/plugin.json',
     'hermes/ccxt-local': 'hermes/ccxt-local/plugin.json',
     'grok/ccxt': 'grok/ccxt/.grok-plugin/plugin.json',
+    'antigravity/ccxt': 'antigravity/ccxt/plugin.json',
 }
 
 

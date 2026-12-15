@@ -36,6 +36,11 @@ jobs:
       - name: Validate the Grok marketplace and plugin
         run: python3 scripts/check-grok.py
 
+      - name: Validate the Antigravity plugin
+        run: |
+          pip install --quiet jsonschema
+          python3 scripts/check-antigravity.py
+
       - name: Validate the OpenAI plugin and Hermes packages against their schemas
         run: |
           pip install --quiet jsonschema
@@ -60,3 +65,6 @@ jobs:
 
       - name: The Grok skills match the Claude copies
         run: diff -r claude/ccxt/skills grok/ccxt/skills
+
+      - name: The Antigravity skill matches the Claude copy
+        run: diff -r claude/ccxt/skills/ccxt antigravity/ccxt/skills/ccxt

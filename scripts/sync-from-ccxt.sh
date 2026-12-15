@@ -80,6 +80,8 @@ stage claude/ccxt "${main_skills[@]}"
 stage chatgpt/ccxt "${main_skills[@]}"
 stage hermes/ccxt "${main_skills[@]}"
 stage grok/ccxt "${main_skills[@]}"
+# Antigravity loads at most 24,000 bytes of a skill, so it gets only the hosted usage skill
+stage antigravity/ccxt "ccxt=$HOSTED_SKILL"
 stage claude/ccxt-local "ccxt-mcp=$SRC/.claude/skills/ccxt-mcp"
 stage hermes/ccxt-local "ccxt-mcp=$SRC/.claude/skills/ccxt-mcp"
 
