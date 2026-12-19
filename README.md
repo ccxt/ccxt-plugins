@@ -12,12 +12,12 @@
 
 <p align="center">
   <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=CCXT&connectorUrl=https%3A%2F%2Fmcp.ccxt.com%2Fmcp"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-claude-dark.svg"><img alt="Add to Claude" src=".github/assets/btn-claude-light.svg" height="48"></picture></a>
-  <a href="https://chatgpt.com/plugins"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-chatgpt-dark.svg"><img alt="Add to ChatGPT" src=".github/assets/btn-chatgpt-light.svg" height="48"></picture></a>
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0ef7cb35bc8191a88d0ee7308f6980"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-chatgpt-dark.svg"><img alt="Add to ChatGPT" src=".github/assets/btn-chatgpt-light.svg" height="48"></picture></a>
   <a href="https://cursor.com/install-mcp?name=CCXT&config=eyJ1cmwiOiJodHRwczovL21jcC5jY3h0LmNvbS9tY3AifQ%3D%3D"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-cursor-dark.svg"><img alt="Add to Cursor" src=".github/assets/btn-cursor-light.svg" height="48"></picture></a>
   <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522CCXT%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.ccxt.com%252Fmcp%2522%257D"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-vscode-dark.svg"><img alt="Add to VS Code" src=".github/assets/btn-vscode-light.svg" height="48"></picture></a>
 </p>
 
-<p align="center"><sub><b>ChatGPT:</b> the button opens Plugins. Select <b>+</b> › <b>Add custom MCP server</b>, paste <code>https://mcp.ccxt.com/mcp</code> and choose <b>No authentication</b>.</sub></p>
+<p align="center"><sub><b>New:</b> CCXT is now in the <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0ef7cb35bc8191a88d0ee7308f6980">ChatGPT plugin marketplace</a>. The button opens its page, where you install it in one click.</sub></p>
 
 <p align="center">
   <picture>
@@ -44,7 +44,7 @@ codex plugin add ccxt@ccxt
 
 **Claude web and desktop**: the **Add to Claude** button above adds the server as a connector, on every plan. On a paid plan you can install the plugin instead, which also brings the skills: **Customize > Plugins > Add > Add marketplace**, enter `ccxt/ccxt-plugins`, add **CCXT**, then connect it on the plugin's **Connectors** tab.
 
-**ChatGPT web and mobile**: open [Plugins](https://chatgpt.com/plugins), select **+** then **Add custom MCP server**, paste `https://mcp.ccxt.com/mcp` and choose **No authentication** ([step by step](https://docs.ccxt.com/docs/mcp#chatgpt-web)).
+**ChatGPT web, desktop and mobile**: CCXT is in the ChatGPT plugin marketplace. Open the [CCXT plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6b0ef7cb35bc8191a88d0ee7308f6980), or the **Add to ChatGPT** button above, and install it from there.
 
 **Anything else**: any MCP host that can add a remote server works. Use `https://mcp.ccxt.com/mcp`, over Streamable HTTP, with no auth.
 
@@ -59,6 +59,7 @@ codex plugin add ccxt@ccxt
   url = "https://mcp.ccxt.com/mcp"
   ```
 
+- **ChatGPT without the marketplace plugin:** open [Plugins](https://chatgpt.com/plugins), select **+** then **Add custom MCP server**, paste `https://mcp.ccxt.com/mcp` and choose **No authentication** ([step by step](https://docs.ccxt.com/docs/mcp#chatgpt-web)).
 - **Gemini CLI:** `gemini mcp add --transport http ccxt https://mcp.ccxt.com/mcp`
 - **Cursor or VS Code by hand:** `{ "mcpServers": { "ccxt": { "url": "https://mcp.ccxt.com/mcp" } } }` in `~/.cursor/mcp.json`, or `{ "servers": { "ccxt": { "type": "http", "url": "https://mcp.ccxt.com/mcp" } } }` in `.vscode/mcp.json`.
 - **Teams:** on Claude Team and Enterprise, an Owner adds the marketplace for everyone under **Organization settings > Plugins & skills > Add > Sync from GitHub**. On a ChatGPT workspace, an admin imports `https://github.com/ccxt/ccxt-plugins` under **Admin > Plugins > Add > Import marketplace**.
